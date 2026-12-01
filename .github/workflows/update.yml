@@ -1,8 +1,7 @@
 name: Обновить доску
 
+# Запускается «Часами доски» (tick.yml) раз в 15 минут, при правке файлов и вручную.
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,23 +16,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
       - name: Собрать stats.json из Метрики
-        run: python build_stats.py
+        run: python3 build_stats.py
         env:
           METRIKA_TOKEN: ${{ secrets.METRIKA_TOKEN }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Пауза перед повтором
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - name: Повторить выкладку
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5

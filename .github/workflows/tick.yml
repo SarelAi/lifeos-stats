@@ -1,0 +1,36 @@
+name: Часы доски
+
+# Расписание GitHub приходит редко, поэтому этот запуск сам работает как часы:
+# 5,5 часа подряд раз в 15 минут запускает «Обновить доску», потом запускает себя заново.
+# Расписание ниже нужно только как страховка, если цепочка оборвётся.
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Тикать
+        run: |
+          # Если более ранние «часы» ещё идут и им меньше 5 ч 20 мин, эти не нужны.
+          others=$(gh run list --workflow tick.yml --limit 20 --json databaseId,status,createdAt \
+            --jq "[.[] | select((.status == \"in_progress\" or .status == \"queued\") and .databaseId < ${GITHUB_RUN_ID} and (now - (.createdAt | fromdateiso8601)) < 19200)] | length")
+          if [ "${others:-0}" != "0" ]; then
+            echo "Другие часы уже идут, выхожу."
+            exit 0
+          fi
+          for i in $(seq 1 22); do
+            gh workflow run update.yml --ref main || echo "запуск не удался, попробую через 15 минут"
+            sleep 900
+          done
+          gh workflow run tick.yml --ref main

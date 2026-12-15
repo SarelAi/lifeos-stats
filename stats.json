@@ -1,20 +1,20 @@
 {
   "updatedAt": "2026-11-26T17:37:00+04:00",
   "users": {
-    "value": 1221,
+    "value": 1233,
     "asOf": "2026-12-15",
-    "active30": 507,
-    "active7": 189,
-    "messages": 15224,
+    "active30": 519,
+    "active7": 202,
+    "messages": 15489,
     "returned": [
-      150,
-      1174
+      151,
+      1173
     ],
     "retention": {
       "all": {
         "d1": [
-          90,
-          1174
+          89,
+          1173
         ],
         "d7": [
           31,
@@ -48,7 +48,7 @@
     "spendRub": 340656.32,
     "googleUsd": 2188.23,
     "googleFrom": "2026-11-19",
-    "regs": 1221,
+    "regs": 1233,
     "preAds": 100,
     "adsStart": "2026-10-24",
     "funnel": {

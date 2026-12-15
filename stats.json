@@ -46,23 +46,23 @@
     "from": "2026-10-08",
     "rate": 82,
     "spendRub": 340456.32,
-    "googleUsd": 2082.83,
+    "googleUsd": 2087.55,
     "googleFrom": "2026-11-19",
     "regs": 1221,
     "preAds": 100,
     "adsStart": "2026-10-24",
     "funnel": {
-      "visitors": 35479,
+      "visitors": 35494,
       "clicksDirect": 28379,
-      "clicksGoogle": 828,
-      "started": 3937
+      "clicksGoogle": 830,
+      "started": 3939
     },
     "rows": [
       [
         "RU",
         152194.83,
         594,
-        9.49,
+        9.48,
         0
       ],
       [
@@ -110,8 +110,8 @@
       [
         "DE",
         456.04,
-        216,
-        9.53,
+        217,
+        9.57,
         204.23
       ],
       [
